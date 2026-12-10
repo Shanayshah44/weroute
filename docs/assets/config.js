@@ -3,7 +3,7 @@ window.WEROUTE_SITE = {
   appName: 'WeRoute',
   /** Shown on the privacy, terms, deletion and support pages. */
   publisher: 'Shanay Shah',
-  contactEmail: 'support@example.com',
+  contactEmail: 'sanayshah45@gmail.com',
   /** Fill in after publishing; buttons stay hidden while empty. */
   appStoreUrl: '',
   playStoreUrl: '',
