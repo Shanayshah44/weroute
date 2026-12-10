@@ -1,3 +1,10 @@
 {
-  "expo": {}
+ "expo": {
+ "owner": "sanay44",
+ "extra": {
+ "eas": {
+ "projectId": "44a1209a-17c7-47d1-af1c-44db0a26c540"
+ }
+ }
+ }
 }
