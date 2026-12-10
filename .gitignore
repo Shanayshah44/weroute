@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Local configuration & secrets (keep the *.example files)
+.env
+.env.*
+!.env.example
+
+# Local data
+server/.data/
+
+# Generated native projects (Expo CNG – rebuilt from mobile/app.config.ts)
+mobile/ios/
+mobile/android/
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

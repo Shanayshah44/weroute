@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  Template privacy policy that matches what the WeRoute code actually does. Have it reviewed for your
+  jurisdiction before publishing, then update the "Last updated" date. Contact details come from assets/config.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy · WeRoute</title>
+  <meta name="description" content="How WeRoute collects, uses, shares and deletes your data, including location data." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <a class="brand" href="./"><img src="assets/icon-512.png" alt="" />WeRoute</a>
+    </div>
+  </header>
+
+  <main class="narrow doc">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 10 December 2026</p>
+
+    <p>
+      This policy explains how <span data-site="publisher">Shanay Shah</span> ("we") handles your information when you use the WeRoute
+      mobile apps and service ("WeRoute"). WeRoute lets members of a group see each other's live location on a map.
+    </p>
+
+    <h2>1. What we collect</h2>
+    <table>
+      <tr><th>Data</th><th>When</th><th>Why</th></tr>
+      <tr><td>Name you choose</td><td>Sign-up / profile</td><td>Shown to members of your groups</td></tr>
+      <tr><td>Email address, or phone number, or Google account ID and email</td><td>Sign-in</td><td>To create and secure your account and send one-time codes</td></tr>
+      <tr><td>Password (stored only as an Argon2id hash)</td><td>Email sign-up</td><td>To sign you in</td></tr>
+      <tr><td>Precise location: latitude, longitude, accuracy, altitude, heading, speed, time; battery level; whether the location looks simulated</td><td>Only while location sharing is on</td><td>To show your position to your groups</td></tr>
+      <tr><td>Groups you create or join, your role, join codes</td><td>Using groups</td><td>To run the group features and permissions</td></tr>
+      <tr><td>Device model, platform, IP address, sign-in and last-active times</td><td>Each signed-in device</td><td>Security: showing your signed-in devices, preventing abuse</td></tr>
+    </table>
+    <p>We do not collect contacts, photos, advertising identifiers or your location history, and we do not use analytics or advertising SDKs.</p>
+
+    <h2>2. Location data and background location</h2>
+    <ul>
+      <li>Location is collected only after you turn on sharing and grant permission.</li>
+      <li><strong>While sharing is on, WeRoute collects and shares your location even when the app is closed or not in use</strong>, so your group can follow you while you drive. Android shows a persistent notification and iOS shows a location indicator for as long as sharing runs.</li>
+      <li>Only your <strong>most recent</strong> position is stored. Each new position replaces the previous one; no route history is kept.</li>
+      <li>Your position is visible only to active members of the groups where your sharing is enabled.</li>
+      <li>You can stop sharing at any time in the app, hide yourself from a single group, or leave a group. When you stop sharing your stored position is deleted immediately.</li>
+    </ul>
+
+    <h2>3. How long we keep data</h2>
+    <ul>
+      <li>Latest position: deleted automatically 24 hours after it was received, or immediately when you stop sharing, leave all groups or delete your account.</li>
+      <li>One-time codes: valid for 10 minutes, deleted within a day.</li>
+      <li>Sign-in sessions: end after 60 days of inactivity or when you sign out; records of ended sessions are deleted within 30 days.</li>
+      <li>Groups: deleted when the owner deletes them, when the last member leaves, or one day after their end time.</li>
+      <li>Account data: until you delete your account.</li>
+    </ul>
+
+    <h2>4. Who we share data with</h2>
+    <p>We never sell your data. We share it only as needed to run WeRoute:</p>
+    <ul>
+      <li><strong>Members of your groups</strong> see your name, role and (while you share) your latest position, battery level and speed.</li>
+      <li><strong>Service providers</strong> acting on our behalf: our hosting and database provider, our email provider (verification and password-reset codes), Twilio (SMS codes, if you sign in with a phone number) and Google (if you choose Google sign-in).</li>
+      <li><strong>Map providers</strong>: on Android the map is drawn with OpenFreeMap tiles (map data &copy; OpenStreetMap contributors), on iOS with Apple Maps. These services receive the map requests from your device &ndash; your IP address and the map area you are looking at &ndash; under their own privacy policies. WeRoute never sends them your shared location or your account details.</li>
+      <li><strong>Legal reasons</strong>: if required by law or to protect the safety of people.</li>
+    </ul>
+
+    <h2>5. Security</h2>
+    <p>Data is encrypted in transit (HTTPS). Passwords, refresh tokens and one-time codes are stored only as hashes. Sessions can be reviewed and ended from the app, and suspicious token reuse ends the session automatically.</p>
+
+    <h2>6. Your choices and rights</h2>
+    <ul>
+      <li>Edit your name in the app at any time.</li>
+      <li>Delete your account in the app (Profile → Delete account) or <a href="delete-account.html">request deletion</a>. This deletes your account, location and memberships; groups you own are handed to another member or deleted.</li>
+      <li>Depending on where you live you may have further rights (access, correction, portability, objection). Contact us to exercise them.</li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>WeRoute is not directed to children under 13 (or under 16 where local law requires) and we do not knowingly collect their data.</p>
+
+    <h2>8. Changes</h2>
+    <p>We will post any changes here and update the date above. Significant changes will be announced in the app.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions or requests: <a data-site-mailto href="mailto:support@example.com">support@example.com</a></p>
+  </main>
+
+  <footer class="site">
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-site="publisher">Shanay Shah</span></span>
+      <nav><a href="./">Home</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="support.html">Support</a></nav>
+    </div>
+  </footer>
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

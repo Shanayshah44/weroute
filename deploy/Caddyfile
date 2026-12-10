@@ -1,0 +1,7 @@
+# Automatic HTTPS (Let's Encrypt) in front of the API. Point your domain's DNS A/AAAA record at the
+# server first, then run:  DOMAIN=api.example.com docker compose --profile tls up -d
+# Remember to set TRUST_PROXY=1 in server/.env so rate limiting sees real client IPs.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy server:4000
+}

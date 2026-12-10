@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join a group · WeRoute</title>
+  <meta name="description" content="You've been invited to a WeRoute group. Open the app to see everyone on the live map." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0B5FFF" />
+  <link rel="icon" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <a class="brand" href="../"><img src="../assets/icon-512.png" alt="" />WeRoute</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card join-card" id="join">
+      <div id="join-with-code">
+        <p class="note">You've been invited to a group. Your join code:</p>
+        <div class="join-code" id="join-code">…</div>
+        <div class="buttons">
+          <a class="btn primary" id="open-app" href="#">Open in WeRoute</a>
+          <button class="btn secondary" id="copy-code" type="button">Copy code</button>
+        </div>
+        <h3 style="margin-top:28px">Don't have the app yet?</h3>
+        <div class="buttons">
+          <a class="btn secondary" data-store="ios" hidden>App Store</a>
+          <a class="btn secondary" data-store="android" hidden>Google Play</a>
+        </div>
+        <ol>
+          <li>Install WeRoute and sign in.</li>
+          <li>Tap <strong>Join with code</strong> and enter the code above (or come back and tap <em>Open in WeRoute</em>).</li>
+          <li>Turn on location sharing to appear on the group map.</li>
+        </ol>
+      </div>
+      <div id="join-without-code" hidden>
+        <h2>This invite link is incomplete</h2>
+        <p class="note">Ask the person who invited you for the 8-character join code, then open WeRoute and tap <strong>Join with code</strong>.</p>
+        <a class="btn secondary" href="../">About WeRoute</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

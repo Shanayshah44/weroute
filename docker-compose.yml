@@ -1,0 +1,58 @@
+# Self-hosting: PostgreSQL + WeRoute API (+ optional automatic HTTPS with Caddy).
+#
+#   cp server/.env.example server/.env      # set JWT_SECRET, email/SMS/Google settings
+#   docker compose up -d --build            # API on http://localhost:4000
+#   DOMAIN=api.example.com docker compose --profile tls up -d --build   # HTTPS on your domain
+#
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: weroute
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-weroute}
+      POSTGRES_DB: weroute
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U weroute -d weroute']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: ./server/.env
+        required: true
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgres://weroute:${POSTGRES_PASSWORD:-weroute}@db:5432/weroute
+    ports:
+      - '4000:4000'
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ['tls']
+    restart: unless-stopped
+    depends_on:
+      - server
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

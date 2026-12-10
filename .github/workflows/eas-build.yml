@@ -1,0 +1,50 @@
+# Manually triggered cloud builds of the Android and iOS apps on EAS (no Mac or Android Studio needed).
+# Setup: run `eas init` once locally and commit mobile/app.json; create an Expo access token (expo.dev > Account
+# settings > Access tokens) and save it as the repository secret EXPO_TOKEN. App configuration (API URL, Google
+# keys, ...) lives in EAS environment variables.
+name: EAS build
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Build profile from mobile/eas.json
+        type: choice
+        options: [preview, production, development]
+        default: preview
+      platform:
+        description: Platform
+        type: choice
+        options: [all, android, ios]
+        default: all
+      submit:
+        description: Submit production builds to the stores
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: expo/expo-github-action@v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Build
+        run: >
+          eas build --non-interactive --no-wait
+          --profile ${{ inputs.profile }} --platform ${{ inputs.platform }}
+          ${{ inputs.submit && inputs.profile == 'production' && '--auto-submit' || '' }}
